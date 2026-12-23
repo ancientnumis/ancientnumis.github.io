@@ -140,5 +140,5 @@ const go=(c,img)=>{show(c,img);try{location.hash=c}catch(e){}};
 document.querySelectorAll('#map a,#traybox a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.getAttribute('href').slice(1),a.dataset.img)});
 $('#back').onclick=e=>{e.preventDefault();go('')};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
+home();show(location.hash.slice(1));
 </script></body></html>

@@ -51,19 +51,9 @@ dl a.in{margin:0;padding:0;display:inline;font-size:inherit}
 /* the other side fades in on top, then the first clears, so the coin never looks see-through */
 .disc .obv{opacity:0;transition:opacity .5s ease}.disc .rev{transition:opacity .15s ease}
 @media(hover:hover){#traybox a:hover .obv{opacity:1}#traybox a:hover .rev{opacity:0;transition:opacity .25s ease .4s}}
-/* phones: zoom in on the part of the map that has coins, with each label placed clear of its neighbours */
+/* phones: tray only, no map or switch */
 #world{position:relative}
-@media(max-width:680px){
-#map{aspect-ratio:10/9}#world{width:152%;margin-left:-23%}
-#map b{font-size:14px;padding:11px 6px;left:16px}#map a.l b{right:16px}#map a.r b{padding:3px 6px 14px;top:6px}
-#map a.u b{padding:12px 6px 3px;bottom:14px;transform:translateX(-14%)}
-#map a[href="#philippopolis"] b,#map a[href="#neocaesarea"] b,#map a[href="#zeugma"] b{left:50%;top:auto;bottom:13px;transform:translateX(-50%);padding:14px 6px 3px}
-#map a[href="#neocaesarea"] b,#map a[href="#zeugma"] b{bottom:auto;top:13px;padding:3px 6px 14px}
-#map a[href="#koinon"] b{white-space:normal;width:80px;line-height:1.15;top:auto;bottom:0;transform:none;padding:10px 6px 2px}
-#map a.l[href="#nikaia"] b{top:0;transform:none;padding:3px 6px 10px}
-#map i{width:14px;height:14px;margin:-1px}
-}
-@media(max-width:350px){#map #world b{font-size:12.5px}#world{margin-left:-21%}#map a.l[href="#nikaia"] b{top:3px}}
+@media(max-width:680px){#view,#map{display:none!important}}
 </style></head><body><main>
 <h1>Louis Brickell’s Ancient Coins</h1>
 <a id="back" href="#" hidden>← Back</a>
@@ -127,8 +117,10 @@ dl a.in{margin:0;padding:0;display:inline;font-size:inherit}
 <script>
 const $=q=>document.querySelector(q),all=[...document.querySelectorAll('section')];
 let now='',homeY=0,view='map';
+const phone=matchMedia('(max-width:680px)');phone.onchange=()=>home();
 function home(){
-  $('#view').hidden=!!now;$('#map').hidden=!!now||view!=='map';$('#traybox').hidden=!!now||view!=='tray';
+  const v=phone.matches?'tray':view;
+  $('#view').hidden=!!now;$('#map').hidden=!!now||v!=='map';$('#traybox').hidden=!!now||v!=='tray';
   document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
 }
 document.querySelectorAll('#view button').forEach(b=>b.onclick=()=>{view=b.dataset.v;home()});
